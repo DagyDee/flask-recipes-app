@@ -1,4 +1,5 @@
 from flask import render_template, redirect, url_for, session, flash
+from flask_login import login_user, logout_user, login_required
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime
 
@@ -18,11 +19,11 @@ def register():
     
         if User.query.filter_by(username=username).first():
             flash("Uživatelské jméno je již obsazené.", "warning")
-            return render_template("register.html", form=form)
+            return render_template("users/register.html", form=form)
 
         if User.query.filter_by(email=email).first():
             flash("E-mail je již registrován.", "warning")
-            return render_template("register.html", form=form)
+            return render_template("users/register.html", form=form)
         
         user = User(username=username, 
                     email=email, 
@@ -35,12 +36,12 @@ def register():
         except Exception:
             db.session.rollback()
             flash("Chyba při ukládání uživatele.", "danger")
-            return render_template("register.html", form = form)
+            return render_template("users/register.html", form = form)
 
         flash(f"Registrace proběhla úspěšně. Můžeš se přihlásit.", "success")
         return redirect(url_for("auth_bp.login"))  
     
-    return render_template("register.html", form = form)
+    return render_template("users/register.html", form = form)
 
 @auth_bp.route("/login/", methods = ["GET", "POST"])
 def login():
@@ -54,23 +55,24 @@ def login():
 
         if user is None:
             flash("Uživatel neexistuje.", "warning")
-            return render_template("login.html", form = form)
+            return render_template("users/login.html", form = form)
         
         if not check_password_hash(user.password_hash, password):
             flash("Nesprávné heslo.", "danger")
-            return render_template("login.html", form=form)
+            return render_template("users/login.html", form=form)
         
-        session["user_id"] = user.id
+        login_user(user)
         user.last_login = datetime.utcnow()
         db.session.commit()
 
         flash(f"Byl jsi přihlášen jako {user.username}", "success")
-        return redirect(url_for("recipes_bp.homepage"))
+        return redirect(url_for("main_bp.homepage"))
            
-    return render_template("login.html", form = form)
+    return render_template("users/login.html", form = form)
 
 @auth_bp.route("/logout/")
+@login_required
 def logout():
-    session.pop("user_id", None)
+    logout_user()
     flash("Byl jsi odhlášen.", "info")
     return redirect(url_for("auth_bp.login"))

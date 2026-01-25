@@ -1,4 +1,3 @@
-
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField
 from wtforms.validators import InputRequired, Length, Email
@@ -18,4 +17,3 @@ class LoginForm(FlaskForm):
     password = PasswordField("Heslo", validators = [InputRequired(), Length(min=5)], 
                              render_kw={"class": "form-control"})
     submit = SubmitField("Odeslat", render_kw={"class": "btn btn-outline-primary w-100"})    
-
