@@ -3,4 +3,7 @@ Flask-SQLAlchemy
 Flask-Login
 Flask-WTF
 WTForms
+email-validator
+Flask-Migrate
 python-dotenv
+

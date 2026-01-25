@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Osobní kuchařka online – přihlašte se a spravujte své recepty snadno a rychle.">
+    <title>{% block title %}Recipes app{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        {% block header %}
+            {% if current_user.is_authenticated %}
+                <p>Přihlášen jako {{ current_user.username }}</p>
+                <a href="{{ url_for('auth_bp.logout') }}">Odhlásit</a>
+            {% else %}
+                <p>Nejsi přihlášen</p>
+            {% endif %}
+        {% endblock %}
+    </header>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                {% if category == "success" %}
+                    <p class="flash-success"><strong>{{ category }}:</strong> {{ message }}</p>
+                {% elif category == "info" %}
+                    <p class="flash-info"><strong>{{ category }}:</strong> {{ message }}</p>
+                {% elif category == "warning" %}
+                    <p class="flash-warning"><strong>{{ category }}:</strong> {{ message }}</p>
+                {% elif category == "danger" %}
+                    <p class="flash-danger"><strong>{{ category }}:</strong> {{ message }}</p>
+                {% else %}
+                    <p><strong>{{ category }}:</strong> {{ message }}</p>
+                {% endif %}
+            {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        {% block footer %}
+        <p>© 2025 Dagmar Vodáková</p>
+        {% endblock %}
+    </footer>
+</body>
+</html>

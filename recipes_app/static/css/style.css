@@ -1,0 +1,96 @@
+/* ------------------------
+   Base reset and typography
+------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+    color: #333;
+    padding: 0 1rem;
+}
+
+/* ------------------------
+   Header
+------------------------- */
+header {
+    background-color: #722F37;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+/* Header links */
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+/* ------------------------
+   Main content
+------------------------- */
+main {
+    padding: 1rem 0;
+}
+
+/* Flash messages */
+.flash-success {
+    color: green;
+}
+
+.flash-info {
+    color: blue;
+}
+
+.flash-warning {
+    color: orange;
+}
+
+.flash-danger {
+    color: red;
+}
+
+/* ------------------------
+   Footer
+------------------------- */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+/* ------------------------
+   Mobile-first layout
+------------------------- */
+
+/* Medium devices and up (tablets) */
+@media (min-width: 600px) {
+    body {
+        padding: 0 2rem;
+    }
+
+    main {
+        padding: 2rem 0;
+    }
+}
+
+/* Large devices (desktop) */
+@media (min-width: 1024px) {
+    body {
+        max-width: 1024px;
+        margin: 0 auto;
+    }
+
+    header,
+    footer {
+        padding: 1.5rem;
+    }
+}
