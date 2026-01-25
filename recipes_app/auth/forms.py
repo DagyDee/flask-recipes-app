@@ -13,7 +13,7 @@ class RegisterForm(FlaskForm):
 
 class LoginForm(FlaskForm):
     user = StringField("Uživatelské jméno", validators = [InputRequired(), Length(min=3, max=80)], 
-                           render_kw={"class": "form-control"})  # or email
+                           render_kw={"class": "form-control"})
     password = PasswordField("Heslo", validators = [InputRequired(), Length(min=5)], 
                              render_kw={"class": "form-control"})
     submit = SubmitField("Odeslat", render_kw={"class": "btn btn-outline-primary w-100"})    

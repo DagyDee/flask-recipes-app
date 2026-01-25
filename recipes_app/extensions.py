@@ -7,4 +7,5 @@ migrate = Migrate()
 db = SQLAlchemy()
 login_manager = LoginManager()
 login_manager.login_view = "auth_bp.login"
-login_manager.login_message = "Please log in first"
+login_manager.login_message = "Nejprve se přihlas."
+login_manager.login_message_category = "warning"
