@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Vytvoření receptu{% endblock %}
+
+{% block content %}
+<h1>Vytvoření receptu</h1>
+<form method="post">
+    {{ form.hidden_tag() }}
+    {{ form.title.label }} {{ form.title }}<br>
+    {{ form.ingredients.label }} {{ form.ingredients }}<br>
+    {{ form.instructions.label }} {{ form.instructions }}<br>
+    {{ form.submit }}
+</form>
+{% endblock %}

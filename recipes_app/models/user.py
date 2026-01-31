@@ -13,6 +13,7 @@ class User(db.Model, UserMixin):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     last_login = db.Column(db.DateTime)
     active = db.Column(db.Boolean, default=True)
+    recipes = db.relationship("Recipe", backref="user", lazy=True)
 
 @login_manager.user_loader
 def load_user(user_id):
